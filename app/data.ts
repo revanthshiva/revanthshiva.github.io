@@ -63,8 +63,8 @@ export const capabilities: Capability[] = [
     stack: ["Laravel", "Inertia", "Vue 3", "TypeScript"],
     color: "#6EE7F0",
     resumePoints: [
-      "Built real-time PDF markup, comments and measurement takeoffs, revision comparison, and 3D IFC model viewing.",
-      "Built a companion Revit add-in that links the designer's model to the web app.",
+      "Drawing review platform modelled on Bluebeam Revu: real-time PDF markup, takeoffs and revision comparison.",
+      "Added 3D IFC model viewing and a companion Revit add-in that links the designer's model to the web app.",
     ],
   },
   {
@@ -79,7 +79,7 @@ export const capabilities: Capability[] = [
     stack: ["PHP", "Laravel", "MySQL", "Blade"],
     color: "#FFC94D",
     resumePoints: [
-      "Covers finance, assets, projects and operations, with role-based access control (RBAC).",
+      "Company-wide system for finance, assets, projects and operations, with role-based access control (RBAC).",
       "Reporting runs on approved, parameterised SQL queries; primary developer for 2+ years.",
     ],
   },
@@ -109,8 +109,8 @@ export const capabilities: Capability[] = [
     stack: ["TypeScript", "Node.js", "REST APIs"],
     color: "#5EE6B8",
     resumePoints: [
-      "Two-way sync of invoices, customers and payments, run on a schedule and on demand.",
-      "Validates data before writing, with retries and error handling so failed API calls never lose data.",
+      "Two-way sync of invoices, customers and payments with QuickBooks Online, on a schedule and on demand.",
+      "Validates data before writing, with retries and error handling so failed API calls lose no data.",
     ],
   },
   {
@@ -125,8 +125,8 @@ export const capabilities: Capability[] = [
     stack: ["Python", "FastAPI", "LLM APIs"],
     color: "#FF8FB1",
     resumePoints: [
-      "An LLM agent that maps plain-English questions to safe, read-only SQL (NL-to-SQL) and checks its own answers.",
-      "Streams answers to the browser live, showing each step the agent took.",
+      "AI agent that answers plain-English questions about company data via safe, read-only SQL (NL-to-SQL).",
+      "Checks its own answers and retries; streams results live, showing each step the agent took.",
     ],
   },
   {
@@ -141,7 +141,7 @@ export const capabilities: Capability[] = [
     stack: ["Next.js", "TypeScript", "MongoDB"],
     color: "#78D0FF",
     resumePoints: [
-      "Step-by-step forms for photos, drawings and signatures, producing a formatted PDF report.",
+      "Field app for civil engineers: inspection forms with photos and signatures, output as a PDF report.",
       "Installable PWA for use on site, with automatic Google Drive sync.",
     ],
   },
@@ -224,11 +224,11 @@ export const experience: Job[] = [
         when: "Dec 2024 – Present",
         duration: "2 yrs",
         points: [
-          "Manage IT infrastructure for offices in Australia and New Zealand, including 2 months on-site in New Zealand.",
-          "Administer Linux cloud servers (CloudPanel, SSH) and the company website, including Cloudflare firewall and security settings.",
-          "Administer company email, Google Workspace and Microsoft 365: user accounts, access control and day-to-day IT support.",
-          "Lead cybersecurity: firewall configuration, phishing incident response, and remote support and monitoring (MeshCentral, RustDesk).",
-          "Lead the in-house IT team building internal tools, including a company calendar app and an LLM-powered data assistant.",
+          "Manage IT infrastructure for offices in Australia and New Zealand, including 2 months on-site in NZ.",
+          "Administer Linux cloud servers (CloudPanel, SSH) and the website's Cloudflare firewall and security.",
+          "Administer company email, Google Workspace and Microsoft 365: user accounts, access and IT support.",
+          "Lead cybersecurity: firewalls, phishing incident response, remote monitoring (MeshCentral, RustDesk).",
+          "Lead the in-house IT team building internal tools, such as a calendar app and an LLM data assistant.",
         ],
       },
       {
@@ -236,10 +236,10 @@ export const experience: Job[] = [
         when: "Oct 2023 – Dec 2024",
         duration: "1 yr 3 mos",
         points: [
-          "Primary developer of the company's operations and finance platform (PHP, Laravel, MySQL) across hundreds of commits.",
-          "Built React and Vue.js frontends and the RESTful APIs behind them, automating manual business workflows.",
-          "Built a two-way QuickBooks Online integration (Node.js, TypeScript, REST APIs) for invoices, customers and payments.",
-          "Wrote SQL and data pipelines for operational reporting; ran code reviews with cross-functional, international teams.",
+          "Primary developer of the company's operations and finance platform (PHP, Laravel, MySQL).",
+          "Built React and Vue.js frontends and RESTful APIs that automate manual business workflows.",
+          "Built a two-way QuickBooks Online integration (Node.js, TypeScript, REST APIs).",
+          "Wrote SQL and data pipelines for reporting; ran code reviews with international, cross-functional teams.",
         ],
       },
     ],
@@ -265,7 +265,7 @@ export const experience: Job[] = [
     duration: "9 mos",
     roles: [{ role: "WordPress Developer", when: "Jun 2022 – Feb 2023", duration: "9 mos" }],
     points: [
-      "Built and maintained WordPress websites for the consultancy and its clients (PHP, HTML, CSS, JavaScript).",
+      "Built and maintained WordPress websites for the consultancy and its clients (PHP, HTML, CSS).",
     ],
   },
   {

@@ -18,8 +18,15 @@ const summary =
 
 // Keep the resume to the jobs and projects that matter most.
 const jobs = experience.filter((e) => e.resume !== false);
-const selectedProjects = capabilities.slice(0, 6);
-const otherProjects = capabilities.slice(6);
+const resumeProjects = [
+  "Prime",
+  "Operations & finance platform",
+  "Natural-language data assistant",
+  "QuickBooks integration",
+  "Civil site inspection software",
+];
+const selectedProjects = resumeProjects.map((t) => capabilities.find((c) => c.title === t)!);
+const otherProjects = capabilities.filter((c) => !resumeProjects.includes(c.title));
 
 export default function ResumePage() {
   return (
@@ -57,6 +64,10 @@ export default function ResumePage() {
                 <dd>{row.join(", ")}</dd>
               </div>
             ))}
+            <div className={s.skillRow}>
+              <dt>Languages:</dt>
+              <dd>{languages}</dd>
+            </div>
           </dl>
         </section>
 
@@ -113,13 +124,14 @@ export default function ResumePage() {
                   <span className={s.projectTitle}>{c.title}</span>
                   <span className={s.projectStack}> | {c.stack.join(", ")}</span>
                 </p>
-                <p className={s.projectSummary}>{c.summary}</p>
-                {c.resumePoints && (
+                {c.resumePoints ? (
                   <ul className={s.points}>
                     {c.resumePoints.map((p) => (
                       <li key={p}>{p}</li>
                     ))}
                   </ul>
+                ) : (
+                  <p className={s.projectSummary}>{c.summary}</p>
                 )}
               </li>
             ))}
@@ -127,7 +139,7 @@ export default function ResumePage() {
           {otherProjects.length > 0 && (
             <p className={s.other}>
               <span className={s.projectTitle}>Other projects: </span>
-              {otherProjects.map((c) => `${c.title} (${c.stack.join(", ")})`).join("; ")}.
+              {otherProjects.map((c) => c.title).join(", ")}. Details at revanthshiva.github.io.
             </p>
           )}
         </section>
@@ -138,19 +150,16 @@ export default function ResumePage() {
             {education.map((ed) => (
               <li key={ed.title}>
                 <p className={s.jobTop}>
-                  <span className={s.eduTitle}>{ed.title}</span>
+                  <span>
+                    <span className={s.eduTitle}>{ed.title}</span>, {ed.school}
+                  </span>
                   <span className={s.when}>{ed.when}</span>
                 </p>
-                <p className={s.where}>{ed.school}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className={s.block}>
-          <h2 className={s.h2}>Languages</h2>
-          <p className={s.languages}>{languages}</p>
-        </section>
       </article>
     </main>
   );

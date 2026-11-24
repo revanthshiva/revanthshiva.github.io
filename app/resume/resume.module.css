@@ -122,7 +122,6 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.55;
-  max-width: 64ch;
 }
 
 /* experience */
@@ -186,8 +185,9 @@
 }
 
 .points {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   padding-left: 1.1em;
+  list-style: disc;
   display: grid;
   gap: 5px;
   font-size: 0.9375rem;
@@ -249,7 +249,7 @@
 
 .skillRow {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 140px 1fr;
   gap: 8px 20px;
   align-items: baseline;
 }
@@ -307,9 +307,29 @@
 }
 
 @media print {
+  /* The portfolio's dark page background must not print behind the resume. */
+  :global(html),
+  :global(body) {
+    /* the site sets color-scheme: dark, which paints the print margins dark */
+    color-scheme: light !important;
+    background: #fff !important;
+    font-size: 15px;
+  }
+
   .page {
     background: #fff;
     padding: 0;
+  }
+
+  /* Print in a standard static font. The site's variable web fonts are
+     embedded by Chrome as "Type 3" fonts, which some ATS parsers garble. */
+  .sheet,
+  .name {
+    font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  }
+
+  .name {
+    letter-spacing: 0;
   }
 
   .toolbar {
@@ -329,10 +349,15 @@
     color: var(--ink);
   }
 
-  .job,
+  .points li,
   .project,
   .edu li {
     break-inside: avoid;
+  }
+
+  .jobTop,
+  .where {
+    break-after: avoid;
   }
 
   .h2 {
@@ -340,6 +365,27 @@
   }
 
   .block {
-    margin-top: 20px;
+    margin-top: 16px;
+  }
+
+  .head {
+    padding-bottom: 14px;
+  }
+
+  .h2 {
+    margin-bottom: 10px;
+  }
+
+  .job {
+    margin-bottom: 12px;
+  }
+
+  .points {
+    margin-top: 5px;
+    gap: 2px;
+  }
+
+  .projects {
+    gap: 10px;
   }
 }
