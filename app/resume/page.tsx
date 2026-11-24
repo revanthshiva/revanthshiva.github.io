@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { profile, experience, capabilities, skills, education, languages } from "@/app/data";
+import { profile, experience, capabilities, skills, skillGroups, education, languages } from "@/app/data";
 import PrintButton from "@/components/PrintButton";
 import s from "./resume.module.css";
 
@@ -11,13 +11,15 @@ export const metadata: Metadata = {
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const homeHref = `${base}/`;
 
+// Written for applicant tracking systems (ATS): spells out key terms in full and
+// as acronyms, and names the stack recruiters filter on.
 const summary =
-  "Full-stack developer and IT manager who builds the internal software a business runs on, from operations and finance platforms to engineering portals and AI tools that answer questions straight from the data, and keeps it fast, reliable and easy to change. 4+ years across React, Vue, Laravel, Python and Node, with a growing focus on LLM-powered tooling.";
+  "Full Stack Developer and IT Manager with 4+ years building internal business software and running IT for an engineering company in Australia and New Zealand. Builds React and Vue.js frontends, REST APIs in Laravel (PHP), Node.js and Python, and AI tools built on Large Language Models (LLMs), including Retrieval-Augmented Generation (RAG) and natural-language-to-SQL agents. Also manages Linux servers, cybersecurity, Google Workspace and Microsoft 365. 1,000+ commits shipped across 10 products.";
 
-const skillGroups = ["Frontend", "Backend & data", "AI & automation", "Systems & security"];
-
-// A focused selection of built products for a one–two page resume.
+// Keep the resume to the jobs and projects that matter most.
+const jobs = experience.filter((e) => e.resume !== false);
 const selectedProjects = capabilities.slice(0, 6);
+const otherProjects = capabilities.slice(6);
 
 export default function ResumePage() {
   return (
@@ -32,22 +34,13 @@ export default function ResumePage() {
       <article className={s.sheet}>
         <header className={s.head}>
           <h1 className={s.name}>{profile.name}</h1>
-          <p className={s.role}>Full-stack Developer &amp; IT Manager</p>
-          <ul className={s.contact}>
-            <li>{profile.city}</li>
-            <li>
-              <a href="tel:+917010538733">+91 70105 38733</a>
-            </li>
-            <li>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/revanthshiva/">linkedin.com/in/revanthshiva</a>
-            </li>
-            <li>
-              <a href="https://revanthshiva.github.io">revanthshiva.github.io</a>
-            </li>
-          </ul>
+          <p className={s.role}>Full Stack Developer | IT Manager</p>
+          <p className={s.contact}>
+            {profile.city} | <a href="tel:+917010538733">+91 70105 38733</a> |{" "}
+            <a href={`mailto:${profile.email}`}>{profile.email}</a> |{" "}
+            <a href="https://www.linkedin.com/in/revanthshiva/">linkedin.com/in/revanthshiva</a> |{" "}
+            <a href="https://revanthshiva.github.io">revanthshiva.github.io</a>
+          </p>
         </header>
 
         <section className={s.block}>
@@ -56,35 +49,59 @@ export default function ResumePage() {
         </section>
 
         <section className={s.block}>
-          <h2 className={s.h2}>Experience</h2>
-          {experience.map((e) => (
-            <div key={e.org} className={s.job}>
-              <div className={s.jobTop}>
-                <span className={s.org}>{e.org}</span>
-                <span className={s.when}>
-                  {e.type}, {e.when}
-                </span>
+          <h2 className={s.h2}>Skills</h2>
+          <dl className={s.skills}>
+            {skills.map((row, i) => (
+              <div key={skillGroups[i]} className={s.skillRow}>
+                <dt>{skillGroups[i]}:</dt>
+                <dd>{row.join(", ")}</dd>
               </div>
-              <p className={s.where}>{e.where.replace(" · ", ", ")}</p>
-              <ul className={s.roles}>
-                {e.roles.map((r) => (
-                  <li key={r.role}>
+            ))}
+          </dl>
+        </section>
+
+        <section className={s.block}>
+          <h2 className={s.h2}>Experience</h2>
+          {jobs.map((e) =>
+            e.roles.length > 1 ? (
+              // Several roles at one company: each role gets its own title line and bullets.
+              e.roles.map((r) => (
+                <div key={`${e.org}-${r.role}`} className={s.job}>
+                  <p className={s.jobTop}>
                     <span className={s.roleName}>{r.role}</span>
-                    <span className={s.roleWhen}>
-                      {r.when} ({r.duration})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {e.points.length > 0 && (
-                <ul className={s.points}>
-                  {e.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+                    <span className={s.when}>{r.when}</span>
+                  </p>
+                  <p className={s.where}>
+                    {e.org}, {e.where.replace(" · ", ", ")} ({e.type})
+                  </p>
+                  {r.points && r.points.length > 0 && (
+                    <ul className={s.points}>
+                      {r.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))
+            ) : (
+              <div key={e.org} className={s.job}>
+                <p className={s.jobTop}>
+                  <span className={s.roleName}>{e.roles[0].role}</span>
+                  <span className={s.when}>{e.when}</span>
+                </p>
+                <p className={s.where}>
+                  {e.org}, {e.where.replace(" · ", ", ")} ({e.type})
+                </p>
+                {e.points.length > 0 && (
+                  <ul className={s.points}>
+                    {e.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ),
+          )}
         </section>
 
         <section className={s.block}>
@@ -94,46 +111,46 @@ export default function ResumePage() {
               <li key={c.title} className={s.project}>
                 <p className={s.projectHead}>
                   <span className={s.projectTitle}>{c.title}</span>
-                  <span className={s.projectStack}>{c.stack.join(", ")}</span>
+                  <span className={s.projectStack}> | {c.stack.join(", ")}</span>
                 </p>
                 <p className={s.projectSummary}>{c.summary}</p>
+                {c.resumePoints && (
+                  <ul className={s.points}>
+                    {c.resumePoints.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          {otherProjects.length > 0 && (
+            <p className={s.other}>
+              <span className={s.projectTitle}>Other projects: </span>
+              {otherProjects.map((c) => `${c.title} (${c.stack.join(", ")})`).join("; ")}.
+            </p>
+          )}
+        </section>
+
+        <section className={s.block}>
+          <h2 className={s.h2}>Education</h2>
+          <ul className={s.edu}>
+            {education.map((ed) => (
+              <li key={ed.title}>
+                <p className={s.jobTop}>
+                  <span className={s.eduTitle}>{ed.title}</span>
+                  <span className={s.when}>{ed.when}</span>
+                </p>
+                <p className={s.where}>{ed.school}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section className={s.block}>
-          <h2 className={s.h2}>Skills</h2>
-          <dl className={s.skills}>
-            {skills.map((row, i) => (
-              <div key={skillGroups[i]} className={s.skillRow}>
-                <dt>{skillGroups[i]}</dt>
-                <dd>{row.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
+          <h2 className={s.h2}>Languages</h2>
+          <p className={s.languages}>{languages}</p>
         </section>
-
-        <div className={s.twoCol}>
-          <section className={s.block}>
-            <h2 className={s.h2}>Education</h2>
-            <ul className={s.edu}>
-              {education.map((ed) => (
-                <li key={ed.title}>
-                  <span className={s.eduTitle}>{ed.title}</span>
-                  <span className={s.eduMeta}>
-                    {ed.school}, {ed.when}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className={s.block}>
-            <h2 className={s.h2}>Languages</h2>
-            <p className={s.languages}>{languages}</p>
-          </section>
-        </div>
       </article>
     </main>
   );

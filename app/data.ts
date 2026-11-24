@@ -46,6 +46,8 @@ export type Capability = {
   points: string[];
   stack: string[];
   color: string;
+  /** Short, keyword-rich bullets used on the resume (falls back to none). */
+  resumePoints?: string[];
 };
 
 export const capabilities: Capability[] = [
@@ -60,6 +62,10 @@ export const capabilities: Capability[] = [
     ],
     stack: ["Laravel", "Inertia", "Vue 3", "TypeScript"],
     color: "#6EE7F0",
+    resumePoints: [
+      "Built real-time PDF markup, comments and measurement takeoffs, revision comparison, and 3D IFC model viewing.",
+      "Built a companion Revit add-in that links the designer's model to the web app.",
+    ],
   },
   {
     title: "Operations & finance platform",
@@ -72,6 +78,10 @@ export const capabilities: Capability[] = [
     ],
     stack: ["PHP", "Laravel", "MySQL", "Blade"],
     color: "#FFC94D",
+    resumePoints: [
+      "Covers finance, assets, projects and operations, with role-based access control (RBAC).",
+      "Reporting runs on approved, parameterised SQL queries; primary developer for 2+ years.",
+    ],
   },
   {
     title: "Engineering web portal",
@@ -83,6 +93,10 @@ export const capabilities: Capability[] = [
     ],
     stack: ["PHP", "MySQL", "JavaScript"],
     color: "#7C8CFF",
+    resumePoints: [
+      "Server-rendered PHP pages sharing data with the internal platform, built for fast loads and SEO.",
+      "Handles customer enquiries and account access.",
+    ],
   },
   {
     title: "QuickBooks integration",
@@ -94,6 +108,10 @@ export const capabilities: Capability[] = [
     ],
     stack: ["TypeScript", "Node.js", "REST APIs"],
     color: "#5EE6B8",
+    resumePoints: [
+      "Two-way sync of invoices, customers and payments, run on a schedule and on demand.",
+      "Validates data before writing, with retries and error handling so failed API calls never lose data.",
+    ],
   },
   {
     title: "Natural-language data assistant",
@@ -106,6 +124,10 @@ export const capabilities: Capability[] = [
     ],
     stack: ["Python", "FastAPI", "LLM APIs"],
     color: "#FF8FB1",
+    resumePoints: [
+      "An LLM agent that maps plain-English questions to safe, read-only SQL (NL-to-SQL) and checks its own answers.",
+      "Streams answers to the browser live, showing each step the agent took.",
+    ],
   },
   {
     title: "Civil site inspection software",
@@ -118,6 +140,10 @@ export const capabilities: Capability[] = [
     ],
     stack: ["Next.js", "TypeScript", "MongoDB"],
     color: "#78D0FF",
+    resumePoints: [
+      "Step-by-step forms for photos, drawings and signatures, producing a formatted PDF report.",
+      "Installable PWA for use on site, with automatic Google Drive sync.",
+    ],
   },
   {
     title: "Shipping & port tracker",
@@ -164,7 +190,28 @@ export const capabilities: Capability[] = [
   },
 ];
 
-export const experience = [
+export type Role = {
+  role: string;
+  when: string;
+  duration: string;
+  /** Resume bullets for this specific role (used when a company has several roles). */
+  points?: string[];
+};
+
+export type Job = {
+  org: string;
+  type: string;
+  where: string;
+  when: string;
+  duration: string;
+  roles: Role[];
+  /** Resume bullets for the company as a whole (single-role jobs). */
+  points: string[];
+  /** Set to false to keep a job on the portfolio but leave it off the resume. */
+  resume?: boolean;
+};
+
+export const experience: Job[] = [
   {
     org: "CSA Engineering",
     type: "Full-time",
@@ -172,15 +219,31 @@ export const experience = [
     when: "Oct 2023 – Present",
     duration: "3 yrs 2 mos",
     roles: [
-      { role: "IT Manager", when: "Dec 2024 – Present", duration: "2 yrs" },
-      { role: "Full-stack Developer", when: "Oct 2023 – Dec 2024", duration: "1 yr 3 mos" },
+      {
+        role: "IT Manager",
+        when: "Dec 2024 – Present",
+        duration: "2 yrs",
+        points: [
+          "Manage IT infrastructure for offices in Australia and New Zealand, including 2 months on-site in New Zealand.",
+          "Administer Linux cloud servers (CloudPanel, SSH) and the company website, including Cloudflare firewall and security settings.",
+          "Administer company email, Google Workspace and Microsoft 365: user accounts, access control and day-to-day IT support.",
+          "Lead cybersecurity: firewall configuration, phishing incident response, and remote support and monitoring (MeshCentral, RustDesk).",
+          "Lead the in-house IT team building internal tools, including a company calendar app and an LLM-powered data assistant.",
+        ],
+      },
+      {
+        role: "Full-stack Developer",
+        when: "Oct 2023 – Dec 2024",
+        duration: "1 yr 3 mos",
+        points: [
+          "Primary developer of the company's operations and finance platform (PHP, Laravel, MySQL) across hundreds of commits.",
+          "Built React and Vue.js frontends and the RESTful APIs behind them, automating manual business workflows.",
+          "Built a two-way QuickBooks Online integration (Node.js, TypeScript, REST APIs) for invoices, customers and payments.",
+          "Wrote SQL and data pipelines for operational reporting; ran code reviews with cross-functional, international teams.",
+        ],
+      },
     ],
-    points: [
-      "Design and develop custom software that automates business workflows and improves operational efficiency.",
-      "Build React and Vue.js frontends and the RESTful APIs behind them for reliable data exchange.",
-      "Work with SQL and data pipelines to support business applications and operational reporting.",
-      "Run code reviews, apply best practices, and collaborate with cross-functional, international teams.",
-    ],
+    points: [],
   },
   {
     org: "Caps Workmanship",
@@ -201,7 +264,9 @@ export const experience = [
     when: "Jun 2022 – Feb 2023",
     duration: "9 mos",
     roles: [{ role: "WordPress Developer", when: "Jun 2022 – Feb 2023", duration: "9 mos" }],
-    points: [],
+    points: [
+      "Built and maintained WordPress websites for the consultancy and its clients (PHP, HTML, CSS, JavaScript).",
+    ],
   },
   {
     org: "Bosch Rexroth",
@@ -211,6 +276,7 @@ export const experience = [
     duration: "1 mo",
     roles: [{ role: "Internship Trainee", when: "Apr 2022", duration: "1 mo" }],
     points: [],
+    resume: false,
   },
 ];
 
@@ -219,11 +285,16 @@ export const education = [
   { title: "Diploma, Mechanical Engineering", school: "NPR Polytechnic College", when: "2018 – 2020" },
 ];
 
+// Each row is one skill group. The portfolio shows the rows as sliding marquees;
+// the resume prints them with the matching label from skillGroups.
+export const skillGroups = ["Frontend", "Backend & data", "AI & automation", "IT & security", "Cloud & DevOps"];
+
 export const skills: string[][] = [
-  ["React", "Vue.js", "JavaScript", "TypeScript", "HTML", "CSS"],
-  ["Node.js", "MERN stack", "PHP / Laravel", "Python", "REST APIs", "SQL"],
-  ["LLM agents", "RAG", "NL-to-SQL", "Workflow automation", "Git"],
-  ["Cybersecurity", "Kali Linux", "Firewalls", "Linux servers", "Google Workspace", "Microsoft 365"],
+  ["React", "Vue.js", "Next.js", "JavaScript", "TypeScript", "Inertia.js", "HTML", "CSS", "PWA"],
+  ["Node.js", "PHP", "Laravel", "Python", "FastAPI", "REST APIs", "SQL", "MySQL", "MongoDB", "MERN stack"],
+  ["LLM agents", "RAG", "NL-to-SQL", "LLM APIs", "Vision models", "Workflow automation"],
+  ["Cybersecurity", "Firewalls", "Incident response", "Kali Linux", "Google Workspace", "Microsoft 365", "IT support"],
+  ["Linux servers", "CloudPanel", "Cloudflare", "Oracle Cloud (OCI)", "GitHub Actions", "Git", "SSH"],
 ];
 
 export const languages = "English (fluent), Tamil (native), Malayalam (intermediate)";

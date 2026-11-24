@@ -86,12 +86,8 @@
 }
 
 .contact {
-  list-style: none;
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
+  line-height: 1.6;
   font-size: 0.9rem;
   color: var(--soft);
 }
@@ -113,10 +109,12 @@
 
 .h2 {
   margin: 0 0 14px;
-  font-size: 0.8rem;
+  /* No letter-spacing or CSS uppercasing: spaced-out headings print as
+     "E D U C A T I O N" in a PDF, and ATS parsers then miss the section. */
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -130,7 +128,7 @@
 /* experience */
 
 .job {
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .job:last-child {
@@ -138,6 +136,7 @@
 }
 
 .jobTop {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -177,7 +176,8 @@
 }
 
 .roleName {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.02rem;
 }
 
 .roleWhen {
@@ -210,11 +210,6 @@
 
 .projectHead {
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 16px;
 }
 
 .projectTitle {
@@ -233,12 +228,23 @@
   color: #33333c;
 }
 
+.project .points {
+  margin-top: 4px;
+}
+
+.other {
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #33333c;
+}
+
 /* skills */
 
 .skills {
   margin: 0;
   display: grid;
-  gap: 10px;
+  gap: 6px;
 }
 
 .skillRow {
@@ -259,25 +265,14 @@
   color: #33333c;
 }
 
-/* education + languages */
-
-.twoCol {
-  display: grid;
-  gap: 28px 48px;
-  grid-template-columns: 1fr 1fr;
-}
+/* education + languages (single column so parsers read them in order) */
 
 .edu {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
-}
-
-.edu li {
-  display: grid;
-  gap: 2px;
+  gap: 10px;
 }
 
 .eduTitle {
@@ -302,13 +297,14 @@
     grid-template-columns: 1fr;
     gap: 2px;
   }
-
-  .twoCol {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---------- print ---------- */
+
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
 
 @media print {
   .page {
@@ -334,7 +330,16 @@
   }
 
   .job,
-  .project {
+  .project,
+  .edu li {
     break-inside: avoid;
+  }
+
+  .h2 {
+    break-after: avoid;
+  }
+
+  .block {
+    margin-top: 20px;
   }
 }
