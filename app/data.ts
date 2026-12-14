@@ -276,7 +276,6 @@ export const experience: Job[] = [
     duration: "1 mo",
     roles: [{ role: "Internship Trainee", when: "Apr 2022", duration: "1 mo" }],
     points: [],
-    resume: false,
   },
 ];
 
@@ -291,7 +290,7 @@ export const skillGroups = ["Frontend", "Backend & data", "AI & automation", "IT
 
 export const skills: string[][] = [
   ["React", "Vue.js", "Next.js", "JavaScript", "TypeScript", "Inertia.js", "HTML", "CSS", "PWA"],
-  ["Node.js", "PHP", "Laravel", "Python", "FastAPI", "REST APIs", "SQL", "MySQL", "MongoDB", "MERN stack"],
+  ["Node.js", "PHP", "Laravel", "Python", "FastAPI", "REST APIs", "SQL", "MySQL", "PostgreSQL", "MongoDB", "MERN stack"],
   ["LLM agents", "RAG", "NL-to-SQL", "LLM APIs", "Vision models", "Workflow automation"],
   ["Cybersecurity", "Firewalls", "Incident response", "Kali Linux", "Google Workspace", "Microsoft 365", "IT support"],
   ["Linux servers", "CloudPanel", "Cloudflare", "Oracle Cloud (OCI)", "GitHub Actions", "Git", "SSH"],

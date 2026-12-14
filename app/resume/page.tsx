@@ -14,7 +14,7 @@ const homeHref = `${base}/`;
 // Written for applicant tracking systems (ATS): spells out key terms in full and
 // as acronyms, and names the stack recruiters filter on.
 const summary =
-  "Full Stack Developer and IT Manager with 4+ years building internal business software and running IT for an engineering company in Australia and New Zealand. Builds React and Vue.js frontends, REST APIs in Laravel (PHP), Node.js and Python, and AI tools built on Large Language Models (LLMs), including Retrieval-Augmented Generation (RAG) and natural-language-to-SQL agents. Also manages Linux servers, cybersecurity, Google Workspace and Microsoft 365. 1,000+ commits shipped across 10 products.";
+  "Full Stack Developer and IT Manager with nearly 5 years of software and web development experience, including 3+ years building internal business software and running IT for an engineering company in Australia and New Zealand. Builds React and Vue.js frontends, REST APIs in Laravel (PHP), Node.js and Python, works with MySQL and PostgreSQL databases, and builds AI tools built on Large Language Models (LLMs), including Retrieval-Augmented Generation (RAG) and natural-language-to-SQL agents. Also manages Linux servers, cybersecurity, Google Workspace and Microsoft 365. 1,000+ commits shipped across 10 products.";
 
 // Keep the resume to the jobs and projects that matter most.
 const jobs = experience.filter((e) => e.resume !== false);
